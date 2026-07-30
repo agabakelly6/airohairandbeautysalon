@@ -433,9 +433,18 @@ section{ position: relative; }
 .service-panel-head figure:hover img{ transform: scale(1.06); }
 .service-panel-head .copy p{ color: #5b5652; margin-top: 16px; max-width: 460px; }
 
-.price-groups{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.price-groups{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: start; }
 .price-groups.single{ grid-template-columns: 1fr; max-width: 640px; }
 .price-groups.price-groups-spa{ grid-template-columns: repeat(3, 1fr); max-width: 1180px; }
+.price-group{
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  padding: 32px 30px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.price-group:hover{ transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: transparent; }
 .price-group h3{
   font-size: 1.1rem;
   margin-bottom: 22px;
@@ -743,22 +752,55 @@ section{ position: relative; }
    ========================================================= */
 .testimonials{ padding: 130px 0; background: var(--ink); color: var(--white); position: relative; overflow: hidden; }
 .testimonials::before{
-  content: "\201C";
+  content: "";
   position: absolute;
-  top: -60px; left: 50%;
+  top: -20%; left: 50%;
   transform: translateX(-50%);
-  font-family: var(--ff-display);
-  font-size: 380px;
-  color: rgba(255,255,255,0.03);
-  line-height: 1;
+  width: 900px; height: 900px;
+  background: radial-gradient(circle, rgba(201,162,75,0.1), transparent 68%);
   pointer-events: none;
 }
-.testi-track{
-  max-width: 780px;
+.testimonials .kicker{ color: var(--gold-light); margin-bottom: 40px; position: relative; z-index: 1; }
+
+.testi-wrap{
+  max-width: 860px;
   margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  position: relative;
+  z-index: 1;
+}
+.testi-nav{
+  flex-shrink: 0;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.18);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white);
+  transition: all var(--dur) var(--ease);
+}
+.testi-nav svg{ width: 20px; height: 20px; }
+.testi-nav:hover{ background: var(--gold); border-color: var(--gold); color: var(--ink); transform: scale(1.06); }
+
+.testi-card{
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-lg);
+  padding: 64px 56px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.testi-quote-icon{ position: absolute; top: 30px; left: 40px; width: 60px; height: 48px; fill: var(--gold); opacity: 0.18; }
+
+.testi-track{
   text-align: center;
   position: relative;
-  min-height: 260px;
+  min-height: 230px;
 }
 .testi-slide{
   position: absolute;
@@ -774,15 +816,28 @@ section{ position: relative; }
   font-family: var(--ff-display);
   font-style: italic;
   font-weight: 500;
-  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
-  line-height: 1.5;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  line-height: 1.55;
   color: rgba(255,255,255,0.92);
   margin-bottom: 30px;
 }
+.testi-person{ display: flex; align-items: center; justify-content: center; gap: 14px; }
+.testi-avatar{
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.testi-person > div{ text-align: left; }
 .testi-author{ font-size: 0.9rem; font-weight: 600; color: var(--gold-light); }
-.testi-role{ font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 4px; }
+.testi-role{ font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
 
-.testi-dots{ display: flex; justify-content: center; gap: 10px; margin-top: 48px; }
+.testi-dots{ display: flex; justify-content: center; gap: 10px; margin-top: 40px; position: relative; z-index: 1; }
 .testi-dot{ width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.25); transition: all var(--dur) var(--ease); }
 .testi-dot:hover{ background: rgba(255,255,255,0.5); }
 .testi-dot.active{ background: var(--gold); width: 26px; border-radius: 6px; }
@@ -1129,10 +1184,19 @@ section{ position: relative; }
   .hero-actions{ flex-direction: column; align-items: stretch; }
   .hero-actions .btn{ width: 100%; }
 
-  .service-tabs{ gap: 4px; }
-  .service-tab{ font-size: 1rem; margin-right: 20px; }
-  .price-groups{ grid-template-columns: 1fr; }
+  .service-tabs{
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .service-tabs::-webkit-scrollbar{ display: none; }
+  .service-tab{ font-size: 0.92rem; margin-right: 18px; white-space: nowrap; flex-shrink: 0; }
+  .price-groups{ grid-template-columns: 1fr; gap: 20px; }
   .price-groups.price-groups-spa{ grid-template-columns: 1fr; }
+  .price-group{ padding: 26px 22px; }
 
   .interior-grid{ column-count: 1; }
   .interior-grid figure{ aspect-ratio: 4/3 !important; }
@@ -1147,6 +1211,13 @@ section{ position: relative; }
   .lightbox-prev{ left: 10px; }
   .lightbox-next{ right: 10px; }
   .lightbox-close{ top: 10px; right: 10px; }
+
+  .testi-wrap{ gap: 10px; }
+  .testi-nav{ width: 36px; height: 36px; }
+  .testi-nav svg{ width: 16px; height: 16px; }
+  .testi-card{ padding: 48px 20px 40px; }
+  .testi-quote-icon{ top: 18px; left: 20px; width: 42px; height: 34px; }
+  .testi-track{ min-height: 280px; }
 }
 </style>
 </head>
@@ -1534,31 +1605,65 @@ section{ position: relative; }
      ========================================================= -->
 <section class="testimonials" id="testimonials">
   <div class="container">
-    <div class="testi-track" id="testiTrack">
-      <div class="testi-slide active">
-        <div class="testi-stars">★★★★★</div>
-        <p>"The head massage after my haircut left me floating. AIROS isn't just a salon, it's a ritual I look forward to every month."</p>
-        <div class="testi-author">Amina R.</div>
-        <div class="testi-role">Regular Client, Hair &amp; Spa</div>
+    <p class="kicker" style="justify-content:center;">Client Love</p>
+    <div class="testi-wrap">
+      <button class="testi-nav testi-prev" id="testiPrev" aria-label="Previous testimonial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <div class="testi-card">
+        <svg class="testi-quote-icon" viewBox="0 0 100 80" aria-hidden="true"><path d="M0 40 Q0 0 40 0 L40 15 Q20 15 20 35 L35 35 L35 80 L0 80 Z M55 40 Q55 0 95 0 L95 15 Q75 15 75 35 L90 35 L90 80 L55 80 Z"/></svg>
+        <div class="testi-track" id="testiTrack">
+          <div class="testi-slide active">
+            <div class="testi-stars">★★★★★</div>
+            <p>"The head massage after my haircut left me floating. AIROS isn't just a salon, it's a ritual I look forward to every month."</p>
+            <div class="testi-person">
+              <div class="testi-avatar">A</div>
+              <div>
+                <div class="testi-author">Amina R.</div>
+                <div class="testi-role">Regular Client, Hair &amp; Spa</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-slide">
+            <div class="testi-stars">★★★★★</div>
+            <p>"Finally a place where my beard trim and my partner's balayage both feel like five-star treatment — under one roof."</p>
+            <div class="testi-person">
+              <div class="testi-avatar">B</div>
+              <div>
+                <div class="testi-author">Brian K.</div>
+                <div class="testi-role">Regular Client, Men's Lounge</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-slide">
+            <div class="testi-stars">★★★★★</div>
+            <p>"My entire bridal party got ready here — hair, lashes and nails, all in one calm, beautiful space. Not a single hitch."</p>
+            <div class="testi-person">
+              <div class="testi-avatar">N</div>
+              <div>
+                <div class="testi-author">Naomi W.</div>
+                <div class="testi-role">Bridal Client</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-slide">
+            <div class="testi-stars">★★★★★</div>
+            <p>"Best fade I've had in the city, hands down. The hot towel finish and the attention to detail is unreal."</p>
+            <div class="testi-person">
+              <div class="testi-avatar">D</div>
+              <div>
+                <div class="testi-author">David M.</div>
+                <div class="testi-role">Regular Client, Men's Lounge</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="testi-slide">
-        <div class="testi-stars">★★★★★</div>
-        <p>"Finally a place where my beard trim and my partner's balayage both feel like five-star treatment — under one roof."</p>
-        <div class="testi-author">Brian K.</div>
-        <div class="testi-role">Regular Client, Men's Lounge</div>
-      </div>
-      <div class="testi-slide">
-        <div class="testi-stars">★★★★★</div>
-        <p>"My entire bridal party got ready here — hair, lashes and nails, all in one calm, beautiful space. Not a single hitch."</p>
-        <div class="testi-author">Naomi W.</div>
-        <div class="testi-role">Bridal Client</div>
-      </div>
-      <div class="testi-slide">
-        <div class="testi-stars">★★★★★</div>
-        <p>"Best fade I've had in the city, hands down. The hot towel finish and the attention to detail is unreal."</p>
-        <div class="testi-author">David M.</div>
-        <div class="testi-role">Regular Client, Men's Lounge</div>
-      </div>
+
+      <button class="testi-nav testi-next" id="testiNext" aria-label="Next testimonial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
     </div>
     <div class="testi-dots" id="testiDots"></div>
   </div>
@@ -1586,7 +1691,7 @@ section{ position: relative; }
         </div>
         <div class="booking-info-row">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          Mon – Sat, 9:00 AM – 7:00 PM · Sun, 10:00 AM – 4:00 PM
+          Open Everyday, 8:00 AM – 10:00 PM
         </div>
       </div>
 
@@ -1681,7 +1786,7 @@ section{ position: relative; }
           <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
           <div>
             <h4>Opening Hours</h4>
-            <p>Mon – Sat: 9:00 AM – 7:00 PM &nbsp;·&nbsp; Sun: 10:00 AM – 4:00 PM</p>
+            <p>Open Everyday: 8:00 AM – 10:00 PM</p>
           </div>
         </div>
         <div class="contact-socials">
@@ -1740,8 +1845,7 @@ section{ position: relative; }
       <div class="footer-col">
         <h4>Visit Us</h4>
         <div class="footer-hours">
-          <div class="row"><span>Mon – Sat</span><span>9:00 AM – 7:00 PM</span></div>
-          <div class="row"><span>Sunday</span><span>10:00 AM – 4:00 PM</span></div>
+          <div class="row"><span>Everyday</span><span>8:00 AM – 10:00 PM</span></div>
         </div>
         <ul class="footer-contact-list">
           <li>
@@ -1973,13 +2077,17 @@ function goToTesti(i) {
 }
 
 function nextTesti() { goToTesti((testiIndex + 1) % testiSlides.length); }
+function prevTesti() { goToTesti((testiIndex - 1 + testiSlides.length) % testiSlides.length); }
 
 function startTestiAutoplay() { testiTimer = setInterval(nextTesti, 6000); }
 function stopTestiAutoplay() { clearInterval(testiTimer); }
 
+document.getElementById('testiNext').addEventListener('click', () => { nextTesti(); stopTestiAutoplay(); startTestiAutoplay(); });
+document.getElementById('testiPrev').addEventListener('click', () => { prevTesti(); stopTestiAutoplay(); startTestiAutoplay(); });
+
 startTestiAutoplay();
-document.getElementById('testiTrack').addEventListener('mouseenter', stopTestiAutoplay);
-document.getElementById('testiTrack').addEventListener('mouseleave', startTestiAutoplay);
+document.querySelector('.testi-wrap').addEventListener('mouseenter', stopTestiAutoplay);
+document.querySelector('.testi-wrap').addEventListener('mouseleave', startTestiAutoplay);
 
 /* =========================================================
    SCROLL REVEAL (Intersection Observer)
