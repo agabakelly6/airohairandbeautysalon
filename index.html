@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AIRO Hair &amp; Beauty Unisex Salon | Premium Hair, Beauty &amp; Wellness</title>
-<meta name="description" content="AIRO Hair & Beauty Unisex Salon — premium hair, beauty, grooming and wellness services for men and women. Book your appointment today.">
+<title>AIROS Hair &amp; Beauty Parlor | Premium Hair, Beauty &amp; Wellness</title>
+<meta name="description" content="AIROS Hair & Beauty Parlor — premium hair, beauty, grooming and wellness services for men and women. Book your appointment today.">
 <meta name="theme-color" content="#111111">
 
 <!-- Open Graph -->
-<meta property="og:title" content="AIRO Hair & Beauty Unisex Salon">
+<meta property="og:title" content="AIROS Hair & Beauty Parlor">
 <meta property="og:description" content="Premium Hair, Beauty, Grooming & Wellness Services Crafted Around You.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="images/logo/logo.png">
@@ -19,8 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Favicon -->
-<link rel="icon" type="image/svg+xml" href="images/logo/logo.svg">
-<link rel="alternate icon" type="image/png" href="images/logo/logo.png">
+<link rel="icon" type="image/png" href="images/logo/logo.png">
 <link rel="apple-touch-icon" href="images/logo/logo.png">
 
 <style>
@@ -37,6 +36,10 @@
   --gold-light:#E3C67F;
   --gold-dim: rgba(201,162,75,0.35);
   --emerald:#0E4D3C;
+  --brand-red:#E0577B;
+  --brand-red-deep:#8B1E3F;
+  --brand-green:#4FBE7A;
+  --brand-green-deep:#2F8F4E;
   --charcoal:#2B2B2B;
   --line: rgba(17,17,17,0.09);
   --line-soft: rgba(17,17,17,0.06);
@@ -84,6 +87,8 @@ section{ position: relative; }
 /* Eyebrow / kicker label used across sections */
 .kicker{
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   align-items: center;
   gap: 12px;
   font-size: 12.5px;
@@ -166,41 +171,36 @@ section{ position: relative; }
 .reveal-delay-4.in-view{ transition-delay: 0.4s; }
 
 /* =========================================================
-   1. BRAND MARK (pure CSS monogram "A")
+   1. BRAND MARK (real logo photo, cropped from salon signage)
    ========================================================= */
 .brand{ display: inline-flex; align-items: center; gap: 14px; }
 .brand-mark{
-  position: relative;
   width: 48px;
   height: 48px;
   flex-shrink: 0;
-  overflow: visible;
-  filter: drop-shadow(0 6px 16px rgba(0,0,0,0.28));
-  transition: transform 0.7s var(--ease), filter var(--dur) var(--ease);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--gold), 0 6px 16px rgba(0,0,0,0.35);
+  transition: transform 0.5s var(--ease), box-shadow var(--dur) var(--ease);
 }
-.brand:hover .brand-mark{ transform: rotate(3deg) scale(1.06); filter: drop-shadow(0 8px 20px rgba(0,0,0,0.34)); }
-.brand-mark .mark-medallion{ fill: var(--ink); }
-.brand-mark .mark-ring{ fill: none; stroke: var(--gold-dim); stroke-width: 1; }
-.brand-mark .mark-glyph{ fill: none; stroke: url(#airoGoldGrad); stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; }
-.brand-mark .mark-gem{ fill: var(--gold-light); }
+.brand:hover .brand-mark{ transform: scale(1.06); box-shadow: 0 0 0 2px var(--gold-light), 0 8px 20px rgba(0,0,0,0.4); }
 
 .brand-text{ display: flex; flex-direction: column; line-height: 1.1; }
 .brand-text .brand-name{
   font-family: var(--ff-display);
   font-size: 1.35rem;
   letter-spacing: 0.08em;
-  font-weight: 600;
-  color: var(--ink);
+  font-weight: 700;
+  color: var(--brand-red);
 }
 .brand-text .brand-sub{
   font-size: 9.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--brand-green);
   font-weight: 600;
   margin-top: 3px;
 }
-.site-header.on-dark .brand-text .brand-name{ color: var(--white); }
 
 /* =========================================================
    2. NAVIGATION
@@ -224,6 +224,7 @@ section{ position: relative; }
 }
 
 .nav-links{ display: flex; align-items: center; gap: 40px; }
+.nav-close, .nav-links-foot{ display: none; }
 .nav-links a{
   font-size: 0.9rem;
   font-weight: 500;
@@ -294,6 +295,7 @@ section{ position: relative; }
 .hero-media img{
   width: 100%; height: 100%;
   object-fit: cover;
+  object-position: 78% 38%;
   animation: heroZoom 24s ease-in-out infinite alternate;
 }
 @keyframes heroZoom{
@@ -303,18 +305,20 @@ section{ position: relative; }
 .hero-overlay{
   position: absolute; inset: 0;
   background:
-    radial-gradient(120% 90% at 18% 30%, rgba(10,10,10,0.2) 0%, rgba(10,10,10,0.5) 55%, rgba(10,10,10,0.82) 100%),
-    linear-gradient(180deg, rgba(8,8,8,0.5) 0%, rgba(8,8,8,0.28) 32%, rgba(8,8,8,0.86) 100%),
-    linear-gradient(90deg, rgba(8,8,8,0.72) 0%, rgba(8,8,8,0.1) 62%);
+    radial-gradient(120% 90% at 18% 30%, rgba(6,6,6,0.32) 0%, rgba(6,6,6,0.48) 55%, rgba(6,6,6,0.62) 100%),
+    linear-gradient(180deg, rgba(4,4,4,0.42) 0%, rgba(4,4,4,0.22) 32%, rgba(4,4,4,0.58) 100%),
+    linear-gradient(90deg, rgba(4,4,4,0.72) 0%, rgba(4,4,4,0.32) 48%, rgba(4,4,4,0.05) 72%);
 }
 .hero-content{
   position: relative;
   z-index: 2;
   max-width: 780px;
+  width: 100%;
   color: var(--white);
   padding-top: 18px;
+  overflow-wrap: break-word;
 }
-.hero-content .kicker{ color: var(--gold-light); margin-bottom: 26px; }
+.hero-content .kicker{ color: var(--gold-light); margin-bottom: 26px; text-shadow: 0 2px 16px rgba(0,0,0,0.6); }
 .hero-content h1{
   font-size: clamp(2.7rem, 6.2vw, 4.9rem);
   color: var(--white);
@@ -322,15 +326,19 @@ section{ position: relative; }
   margin-bottom: 30px;
   letter-spacing: -0.015em;
   line-height: 1.08;
+  text-shadow: 0 4px 28px rgba(0,0,0,0.55);
 }
-.hero-content h1 em{ color: var(--gold-light); font-style: italic; font-weight: 500; }
+.hero-content h1 .brand-word-red{ color: var(--brand-red); }
+.hero-content h1 .brand-word-green{ color: var(--brand-green); }
+.hero-content h1 em{ font-style: italic; font-weight: 500; color: inherit; }
 .hero-content p{
   font-size: clamp(1rem, 1.4vw, 1.2rem);
-  color: rgba(255,255,255,0.82);
+  color: rgba(255,255,255,0.85);
   max-width: 520px;
   margin-bottom: 48px;
   font-weight: 300;
   letter-spacing: 0.005em;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.5);
 }
 .hero-actions{ display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
 
@@ -470,7 +478,7 @@ section{ position: relative; }
 }
 
 /* =========================================================
-   5. EXPERIENCE AIRO (Interior)
+   5. EXPERIENCE AIROS (Interior)
    ========================================================= */
 .experience{ padding: 120px 0; background: var(--ink); color: var(--white); overflow: hidden; }
 .experience .section-head h2{ color: var(--white); }
@@ -479,7 +487,7 @@ section{ position: relative; }
 .interior-grid{
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  grid-template-rows: 260px 200px 200px 300px;
+  grid-template-rows: 260px 200px 200px 280px 280px;
   gap: 20px;
 }
 .interior-grid figure{
@@ -503,7 +511,10 @@ section{ position: relative; }
 .interior-grid figure:nth-child(5){ grid-column: 1 / 3; grid-row: 3 / 4; }
 .interior-grid figure:nth-child(6){ grid-column: 3 / 5; grid-row: 3 / 4; }
 .interior-grid figure:nth-child(7){ grid-column: 5 / 7; grid-row: 3 / 4; }
-.interior-grid figure:nth-child(8){ grid-column: 1 / 7; grid-row: 4 / 5; }
+.interior-grid figure:nth-child(8){ grid-column: 1 / 3; grid-row: 4 / 5; }
+.interior-grid figure:nth-child(9){ grid-column: 3 / 5; grid-row: 4 / 5; }
+.interior-grid figure:nth-child(10){ grid-column: 5 / 7; grid-row: 4 / 5; }
+.interior-grid figure:nth-child(11){ grid-column: 1 / 7; grid-row: 5 / 6; }
 
 .interior-grid img{
   width: 100%; height: 100%; object-fit: cover;
@@ -698,7 +709,7 @@ section{ position: relative; }
 .lightbox-prev svg, .lightbox-next svg, .lightbox-close svg{ width: 20px; height: 20px; }
 
 /* =========================================================
-   7. WHY CHOOSE AIRO
+   7. WHY CHOOSE AIROS
    ========================================================= */
 .why{ padding: 120px 0; background: var(--bg); }
 .why-grid{
@@ -1034,10 +1045,10 @@ section{ position: relative; }
   .price-groups.price-groups-spa{ grid-template-columns: 1fr 1fr; }
   .interior-grid{ display: block; column-count: 2; column-gap: 20px; }
   .interior-grid figure{ break-inside: avoid; margin-bottom: 20px; }
-  .interior-grid figure:nth-child(1), .interior-grid figure:nth-child(8){ aspect-ratio: 4/5; }
-  .interior-grid figure:nth-child(2){ aspect-ratio: 4/3; }
-  .interior-grid figure:nth-child(3), .interior-grid figure:nth-child(5), .interior-grid figure:nth-child(7){ aspect-ratio: 3/4; }
-  .interior-grid figure:nth-child(4), .interior-grid figure:nth-child(6){ aspect-ratio: 1/1; }
+  .interior-grid figure:nth-child(1){ aspect-ratio: 4/5; }
+  .interior-grid figure:nth-child(2), .interior-grid figure:nth-child(11){ aspect-ratio: 4/3; }
+  .interior-grid figure:nth-child(3), .interior-grid figure:nth-child(5), .interior-grid figure:nth-child(7), .interior-grid figure:nth-child(9){ aspect-ratio: 3/4; }
+  .interior-grid figure:nth-child(4), .interior-grid figure:nth-child(6), .interior-grid figure:nth-child(8), .interior-grid figure:nth-child(10){ aspect-ratio: 1/1; }
   .gallery-grid{ columns: 3 220px; }
   .why-grid{ grid-template-columns: repeat(2,1fr); }
   .booking-grid{ grid-template-columns: 1fr; }
@@ -1047,25 +1058,70 @@ section{ position: relative; }
 
 @media (max-width: 760px){
   .container{ padding: 0 22px; }
-  .nav-links, .nav-cta .btn-outline-desktop, .nav-cta .nav-call{ display: none; }
+  .nav-links, .nav-cta .btn-outline-desktop, .nav-cta .nav-call, .nav-cta .btn-primary{ display: none; }
   .nav-toggle{ display: flex; }
   .nav-links{
     position: fixed;
-    top: 0; right: 0;
+    inset: 0;
+    width: 100vw;
     height: 100vh;
-    width: min(320px, 82vw);
-    background: var(--ink);
+    background:
+      radial-gradient(130% 90% at 82% 8%, rgba(201,162,75,0.16), transparent 55%),
+      radial-gradient(110% 80% at 10% 95%, rgba(79,190,122,0.10), transparent 55%),
+      var(--ink);
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     gap: 30px;
     padding: 40px;
     transform: translateX(100%);
-    transition: transform 0.5s var(--ease);
+    transition: transform 0.55s var(--ease);
     z-index: 999;
+    overflow-y: auto;
   }
   .nav-links.open{ transform: translateX(0); display: flex; }
-  .nav-links a{ color: var(--white); font-size: 1.1rem; }
+  .nav-links a{
+    color: var(--white);
+    font-family: var(--ff-display);
+    font-size: 1.65rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  }
+  .nav-links.open a{ opacity: 1; transform: translateY(0); }
+  .nav-links.open a:nth-child(2){ transition-delay: 0.08s; }
+  .nav-links.open a:nth-child(3){ transition-delay: 0.14s; }
+  .nav-links.open a:nth-child(4){ transition-delay: 0.20s; }
+  .nav-links.open a:nth-child(5){ transition-delay: 0.26s; }
+  .nav-links.open a:nth-child(6){ transition-delay: 0.32s; }
+  .nav-close{
+    position: absolute;
+    top: 22px; right: 22px;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+    transition: all var(--dur) var(--ease);
+    opacity: 0;
+  }
+  .nav-links.open .nav-close{ opacity: 1; transition: opacity 0.4s var(--ease) 0.1s; }
+  .nav-close:hover{ background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .nav-close svg{ width: 18px; height: 18px; }
+  .nav-links-foot{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 10px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s var(--ease) 0.36s, transform 0.5s var(--ease) 0.36s;
+  }
+  .nav-links.open .nav-links-foot{ opacity: 1; transform: translateY(0); }
+  .nav-links-foot a{ font-size: 0.95rem; color: rgba(255,255,255,0.65); font-family: var(--ff-body); font-weight: 500; }
   .nav-cta{ gap: 8px; }
   .nav-cta .btn{ padding: 10px 16px; font-size: 0.72rem; }
 
@@ -1096,41 +1152,32 @@ section{ position: relative; }
 </head>
 <body>
 
-<!-- Brand mark sprite (monogram "A" medallion, reused in header & footer) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="airoGoldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="var(--gold-light)"/>
-      <stop offset="100%" stop-color="var(--gold)"/>
-    </linearGradient>
-    <symbol id="airoMark" viewBox="0 0 100 100">
-      <circle class="mark-medallion" cx="50" cy="50" r="48"/>
-      <circle class="mark-ring" cx="50" cy="50" r="41"/>
-      <path class="mark-glyph" d="M46 26 L28 74 M54 26 L72 74 M36 60 L64 60 M46 26 L54 26"/>
-      <rect class="mark-gem" x="46.5" y="22.5" width="7" height="7" transform="rotate(45 50 26)"/>
-    </symbol>
-  </defs>
-</svg>
-
 <!-- =========================================================
      NAVIGATION
      ========================================================= -->
 <header class="site-header on-dark" id="siteHeader">
   <div class="container">
-    <a href="#home" class="brand" aria-label="AIRO Hair & Beauty Unisex Salon — home">
-      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#airoMark"></use></svg>
+    <a href="#home" class="brand" aria-label="AIROS Hair & Beauty Parlor — home">
+      <img src="images/logo/logo.png" alt="" class="brand-mark" aria-hidden="true">
       <span class="brand-text">
-        <span class="brand-name">AIRO</span>
-        <span class="brand-sub">Hair &amp; Beauty Unisex Salon</span>
+        <span class="brand-name">AIROS</span>
+        <span class="brand-sub">Hair &amp; Beauty Parlor</span>
       </span>
     </a>
 
     <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <button class="nav-close" id="navClose" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
       <a href="#home">Home</a>
       <a href="#services">Services</a>
       <a href="#gallery">Gallery</a>
       <a href="#bridal">Bridal</a>
       <a href="#contact">Contact</a>
+      <div class="nav-links-foot">
+        <a href="tel:+256700123456">+256 700 123 456</a>
+        <a href="https://wa.me/256700123456" target="_blank" rel="noopener" class="btn btn-primary">Book on WhatsApp</a>
+      </div>
     </nav>
 
     <div class="nav-cta">
@@ -1155,8 +1202,8 @@ section{ position: relative; }
   </div>
   <div class="hero-overlay"></div>
   <div class="container hero-content">
-    <p class="kicker">Kampala's Premium Unisex Salon</p>
-    <h1>AIRO Hair &amp; Beauty <em>Unisex Salon</em></h1>
+    <p class="kicker">Kampala's Premium Hair &amp; Beauty Parlor</p>
+    <h1><span class="brand-word-red">AIROS</span> <span class="brand-word-green">Hair &amp; Beauty <em>Parlor</em></span></h1>
     <p>Premium hair, beauty, grooming &amp; wellness services crafted around you — for men and women alike, in one refined space.</p>
     <div class="hero-actions">
       <a href="https://wa.me/256700123456" target="_blank" rel="noopener" class="btn btn-primary">
@@ -1180,7 +1227,7 @@ section{ position: relative; }
     <div class="section-head reveal">
       <p class="kicker">Services &amp; Pricing</p>
       <h2>Crafted for every client, every visit</h2>
-      <p>From sharp fades to bridal glam, restorative massage to precision brows — every service at AIRO is delivered with premium products and unhurried care.</p>
+      <p>From sharp fades to bridal glam, restorative massage to precision brows — every service at AIROS is delivered with premium products and unhurried care.</p>
     </div>
 
     <div class="service-tabs reveal" role="tablist">
@@ -1192,7 +1239,7 @@ section{ position: relative; }
     <!-- MEN'S LOUNGE -->
     <div class="service-panel active" id="panel-men">
       <div class="service-panel-head">
-        <figure><img src="images/services/service-men.jpg" alt="Men's grooming lounge at AIRO" loading="lazy"></figure>
+        <figure><img src="images/services/service-men.jpg" alt="Men's grooming lounge at AIROS" loading="lazy"></figure>
         <div class="copy">
           <p class="kicker">For Him</p>
           <h3 style="font-size:1.8rem;">Sharp cuts, clean lines, calm space</h3>
@@ -1218,7 +1265,7 @@ section{ position: relative; }
     <!-- WOMEN'S LOUNGE -->
     <div class="service-panel" id="panel-women">
       <div class="service-panel-head">
-        <figure><img src="images/services/service-women.jpg" alt="Women's beauty lounge at AIRO" loading="lazy"></figure>
+        <figure><img src="images/services/service-women.jpg" alt="Women's beauty lounge at AIROS" loading="lazy"></figure>
         <div class="copy">
           <p class="kicker">For Her</p>
           <h3 style="font-size:1.8rem;">Hair, nails, lashes &amp; brows</h3>
@@ -1229,37 +1276,37 @@ section{ position: relative; }
         <div class="price-group">
           <h3>Hair</h3>
           <div class="price-list">
-            <div class="price-row"><span class="name">Haircut</span><span class="dots"></span><span class="amount">UGX 1,200</span></div>
-            <div class="price-row"><span class="name">Hair Washing</span><span class="dots"></span><span class="amount">UGX 500</span></div>
-            <div class="price-row"><span class="name">Blow Dry</span><span class="dots"></span><span class="amount">UGX 800</span></div>
-            <div class="price-row"><span class="name">Hair Styling</span><span class="dots"></span><span class="amount">UGX 1,000</span></div>
-            <div class="price-row"><span class="name">Hair Colouring</span><span class="dots"></span><span class="amount">UGX 3,500</span></div>
-            <div class="price-row"><span class="name">Hair Treatment</span><span class="dots"></span><span class="amount">UGX 2,000</span></div>
-            <div class="price-row"><span class="name">Hair Relaxing</span><span class="dots"></span><span class="amount">UGX 2,500</span></div>
-            <div class="price-row"><span class="name">Braiding</span><span class="dots"></span><span class="amount">UGX 2,000</span></div>
-            <div class="price-row"><span class="name">Hair Extensions</span><span class="dots"></span><span class="amount">UGX 4,500</span></div>
-            <div class="price-row"><span class="name">Wig Installation</span><span class="dots"></span><span class="amount">UGX 3,000</span></div>
-            <div class="price-row"><span class="name">Weaving</span><span class="dots"></span><span class="amount">UGX 3,500</span></div>
-            <div class="price-row"><span class="name">Keratin Treatment</span><span class="dots"></span><span class="amount">UGX 6,000</span></div>
+            <div class="price-row"><span class="name">Haircut</span><span class="dots"></span><span class="amount">UGX 20,000</span></div>
+            <div class="price-row"><span class="name">Hair Washing</span><span class="dots"></span><span class="amount">UGX 10,000</span></div>
+            <div class="price-row"><span class="name">Blow Dry</span><span class="dots"></span><span class="amount">UGX 15,000</span></div>
+            <div class="price-row"><span class="name">Hair Styling</span><span class="dots"></span><span class="amount">UGX 20,000</span></div>
+            <div class="price-row"><span class="name">Hair Colouring</span><span class="dots"></span><span class="amount">UGX 60,000</span></div>
+            <div class="price-row"><span class="name">Hair Treatment</span><span class="dots"></span><span class="amount">UGX 40,000</span></div>
+            <div class="price-row"><span class="name">Hair Relaxing</span><span class="dots"></span><span class="amount">UGX 45,000</span></div>
+            <div class="price-row"><span class="name">Braiding</span><span class="dots"></span><span class="amount">UGX 50,000</span></div>
+            <div class="price-row"><span class="name">Hair Extensions</span><span class="dots"></span><span class="amount">UGX 120,000</span></div>
+            <div class="price-row"><span class="name">Wig Installation</span><span class="dots"></span><span class="amount">UGX 70,000</span></div>
+            <div class="price-row"><span class="name">Weaving</span><span class="dots"></span><span class="amount">UGX 80,000</span></div>
+            <div class="price-row"><span class="name">Keratin Treatment</span><span class="dots"></span><span class="amount">UGX 150,000</span></div>
           </div>
         </div>
         <div class="price-group">
           <h3>Nails</h3>
           <div class="price-list">
-            <div class="price-row"><span class="name">Manicure</span><span class="dots"></span><span class="amount">UGX 1,000</span></div>
-            <div class="price-row"><span class="name">Pedicure</span><span class="dots"></span><span class="amount">UGX 1,200</span></div>
-            <div class="price-row"><span class="name">Gel Polish</span><span class="dots"></span><span class="amount">UGX 1,500</span></div>
-            <div class="price-row"><span class="name">Acrylic Nails</span><span class="dots"></span><span class="amount">UGX 2,500</span></div>
-            <div class="price-row"><span class="name">Nail Art</span><span class="dots"></span><span class="amount">UGX 500</span></div>
-            <div class="price-row"><span class="name">Nail Repairs</span><span class="dots"></span><span class="amount">UGX 300</span></div>
+            <div class="price-row"><span class="name">Manicure</span><span class="dots"></span><span class="amount">UGX 25,000</span></div>
+            <div class="price-row"><span class="name">Pedicure</span><span class="dots"></span><span class="amount">UGX 30,000</span></div>
+            <div class="price-row"><span class="name">Gel Polish</span><span class="dots"></span><span class="amount">UGX 35,000</span></div>
+            <div class="price-row"><span class="name">Acrylic Nails</span><span class="dots"></span><span class="amount">UGX 60,000</span></div>
+            <div class="price-row"><span class="name">Nail Art</span><span class="dots"></span><span class="amount">UGX 15,000</span></div>
+            <div class="price-row"><span class="name">Nail Repairs</span><span class="dots"></span><span class="amount">UGX 10,000</span></div>
           </div>
           <h3 style="margin-top:36px;">Lashes &amp; Brows</h3>
           <div class="price-list">
-            <div class="price-row"><span class="name">Classic Lash Extensions</span><span class="dots"></span><span class="amount">UGX 2,000</span></div>
-            <div class="price-row"><span class="name">Volume Lash Extensions</span><span class="dots"></span><span class="amount">UGX 3,000</span></div>
-            <div class="price-row"><span class="name">Microblading</span><span class="dots"></span><span class="amount">UGX 8,000</span></div>
-            <div class="price-row"><span class="name">Ombre Brows</span><span class="dots"></span><span class="amount">UGX 7,000</span></div>
-            <div class="price-row"><span class="name">Combination Brows</span><span class="dots"></span><span class="amount">UGX 9,000</span></div>
+            <div class="price-row"><span class="name">1 Week Lashes</span><span class="dots"></span><span class="amount">UGX 20,000</span></div>
+            <div class="price-row"><span class="name">4-6 Weeks Lashes</span><span class="dots"></span><span class="amount">UGX 70,000</span></div>
+            <div class="price-row"><span class="name">Microblading</span><span class="dots"></span><span class="amount">UGX 250,000</span></div>
+            <div class="price-row"><span class="name">Ombre Brows</span><span class="dots"></span><span class="amount">UGX 400,000</span></div>
+            <div class="price-row"><span class="name">Combination Brows</span><span class="dots"></span><span class="amount">UGX 450,000</span></div>
           </div>
         </div>
       </div>
@@ -1268,7 +1315,7 @@ section{ position: relative; }
     <!-- SPA & WELLNESS -->
     <div class="service-panel" id="panel-spa">
       <div class="service-panel-head">
-        <figure><img src="images/services/service-spa.jpg" alt="Spa and wellness room at AIRO" loading="lazy"></figure>
+        <figure><img src="images/services/service-spa.jpg" alt="Spa and wellness room at AIROS" loading="lazy"></figure>
         <div class="copy">
           <p class="kicker">Restore &amp; Renew</p>
           <h3 style="font-size:1.8rem;">Slow down, breathe, reset</h3>
@@ -1317,24 +1364,27 @@ section{ position: relative; }
 </section>
 
 <!-- =========================================================
-     EXPERIENCE AIRO (Interior)
+     EXPERIENCE AIROS (Interior)
      ========================================================= -->
 <section class="experience" id="experience">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">Experience AIRO</p>
+      <p class="kicker">Experience AIROS</p>
       <h2>A space designed to slow you down</h2>
       <p>Warm textures, soft lighting and quiet corners — every detail of our space is considered, so your visit feels like a retreat.</p>
     </div>
     <div class="interior-grid reveal">
-      <figure><img src="images/interior/reception.jpg" alt="AIRO salon reception area" loading="lazy" width="800" height="1000"><figcaption>Reception</figcaption></figure>
-      <figure><img src="images/interior/outside-background.jpg" alt="AIRO salon exterior facade" loading="lazy" width="800" height="600"><figcaption>AIRO Exterior</figcaption></figure>
-      <figure><img src="images/interior/mens-lounge.jpg" alt="Men's grooming lounge interior" loading="lazy" width="600" height="800"><figcaption>Men's Lounge</figcaption></figure>
+      <figure><img src="images/interior/reception.jpg" alt="AIROS salon reception area" loading="lazy" width="800" height="1000"><figcaption>Reception</figcaption></figure>
+      <figure><img src="images/interior/outside-background.jpg" alt="AIROS salon exterior facade" loading="lazy" width="800" height="600"><figcaption>AIROS Exterior</figcaption></figure>
+      <figure><img src="images/interior/live-work-experience.jpg" alt="Live work experience at AIROS" loading="lazy" width="600" height="600"><figcaption>Live Work Experience</figcaption></figure>
       <figure><img src="images/interior/hair-style-samples.jpg" alt="Hair style inspiration wall" loading="lazy" width="600" height="600"><figcaption>Style Wall</figcaption></figure>
       <figure><img src="images/interior/feet-washing-area.jpg" alt="Pedicure and foot washing area" loading="lazy" width="600" height="800"><figcaption>Foot Spa</figcaption></figure>
       <figure><img src="images/interior/hair-care-products.jpg" alt="Curated hair care product bar" loading="lazy" width="600" height="600"><figcaption>Product Bar</figcaption></figure>
       <figure><img src="images/interior/nails-area.jpg" alt="Nail studio and manicure area" loading="lazy" width="600" height="800"><figcaption>Nail Studio</figcaption></figure>
-      <figure><img src="images/interior/interior-01.jpg" alt="AIRO salon lounge, wide interior view" loading="lazy" width="1600" height="800"><figcaption>The Lounge</figcaption></figure>
+      <figure><img src="images/interior/nail-workshop.jpg" alt="Nail workshop station at AIROS" loading="lazy" width="600" height="600"><figcaption>Nail Workshop</figcaption></figure>
+      <figure><img src="images/interior/womens-lounge.jpg" alt="Women's lounge interior at AIROS" loading="lazy" width="600" height="600"><figcaption>Women's Lounge</figcaption></figure>
+      <figure><img src="images/interior/head-wash-seat.jpg" alt="Head wash seat at AIROS" loading="lazy" width="600" height="600"><figcaption>Head Wash Seat</figcaption></figure>
+      <figure><img src="images/interior/mens-lounge.jpg" alt="Men's grooming lounge interior, wide view" loading="lazy" width="1600" height="900"><figcaption>Men's Lounge</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1348,9 +1398,9 @@ section{ position: relative; }
   </div>
   <div class="statement-overlay"></div>
   <div class="container statement-content reveal">
-    <p class="kicker">The AIRO Philosophy</p>
+    <p class="kicker">The AIROS Philosophy</p>
     <h2>Beauty is more than a service. <em>It's an experience.</em></h2>
-    <p>From precision haircuts and flawless nails to rejuvenating spa treatments, every appointment at AIRO is crafted with care, creativity, and attention to detail.</p>
+    <p>From precision haircuts and flawless nails to rejuvenating spa treatments, every appointment at AIROS is crafted with care, creativity, and attention to detail.</p>
   </div>
 </section>
 
@@ -1362,7 +1412,7 @@ section{ position: relative; }
     <div class="section-head reveal">
       <p class="kicker">Gallery</p>
       <h2>Our work, in detail</h2>
-      <p>A closer look at the finishes, textures and transformations that come out of AIRO every day.</p>
+      <p>A closer look at the finishes, textures and transformations that come out of AIROS every day.</p>
     </div>
 
     <div class="gallery-filters reveal" role="tablist" aria-label="Filter gallery by category">
@@ -1377,35 +1427,37 @@ section{ position: relative; }
 
     <div class="gallery-grid reveal" id="galleryGrid">
       <!-- Hair -->
-      <figure class="gallery-item" data-cat="hair"><img src="images/gallery/hair/hair-01.jpg" alt="Hair styling result at AIRO" loading="lazy"><div class="g-overlay"><span><em>Hair</em> / Colour &amp; Cut</span></div></figure>
-      <figure class="gallery-item" data-cat="hair"><img src="images/gallery/hair/hair-02.jpg" alt="Hair styling result at AIRO" loading="lazy"><div class="g-overlay"><span><em>Hair</em> / Braiding</span></div></figure>
-      <figure class="gallery-item" data-cat="hair"><img src="images/gallery/hair/hair-03.jpg" alt="Hair styling result at AIRO" loading="lazy"><div class="g-overlay"><span><em>Hair</em> / Extensions</span></div></figure>
-      <figure class="gallery-item" data-cat="hair"><img src="images/gallery/hair/hair-04.jpg" alt="Hair styling result at AIRO" loading="lazy"><div class="g-overlay"><span><em>Hair</em> / Blow Dry</span></div></figure>
+      <figure class="gallery-item" data-cat="hair"><img src="images/gallery/hair/hair-men-01.jpg" alt="Men's haircut result at AIROS" loading="lazy"><div class="g-overlay"><span><em>Hair</em> / Men's Fade</span></div></figure>
+      <figure class="gallery-item" data-cat="hair"><img src="images/gallery/hair/hair-men-02.jpg" alt="Men's haircut result at AIROS" loading="lazy"><div class="g-overlay"><span><em>Hair</em> / Men's Haircut</span></div></figure>
+      <figure class="gallery-item" data-cat="hair"><img src="images/gallery/hair/hair-men-03.jpg" alt="Men's haircut result at AIROS" loading="lazy"><div class="g-overlay"><span><em>Hair</em> / Beard &amp; Style</span></div></figure>
+      <figure class="gallery-item" data-cat="hair"><img src="images/gallery/hair/hair-women-01.jpg" alt="Women's hair styling result at AIROS" loading="lazy"><div class="g-overlay"><span><em>Hair</em> / Colour &amp; Cut</span></div></figure>
+      <figure class="gallery-item" data-cat="hair"><img src="images/gallery/hair/hair-women-02.jpg" alt="Women's hair styling result at AIROS" loading="lazy"><div class="g-overlay"><span><em>Hair</em> / Braiding</span></div></figure>
+      <figure class="gallery-item" data-cat="hair"><img src="images/gallery/hair/hair-women-03.jpg" alt="Women's hair styling result at AIROS" loading="lazy"><div class="g-overlay"><span><em>Hair</em> / Extensions</span></div></figure>
       <!-- Nails -->
-      <figure class="gallery-item hide" data-cat="nails"><img src="images/gallery/nails/nails-01.jpg" alt="Nail art result at AIRO" loading="lazy"><div class="g-overlay"><span><em>Nails</em> / Gel Polish</span></div></figure>
-      <figure class="gallery-item hide" data-cat="nails"><img src="images/gallery/nails/nails-02.jpg" alt="Nail art result at AIRO" loading="lazy"><div class="g-overlay"><span><em>Nails</em> / Acrylic</span></div></figure>
-      <figure class="gallery-item hide" data-cat="nails"><img src="images/gallery/nails/nails-03.jpg" alt="Nail art result at AIRO" loading="lazy"><div class="g-overlay"><span><em>Nails</em> / Nail Art</span></div></figure>
-      <figure class="gallery-item hide" data-cat="nails"><img src="images/gallery/nails/nails-04.jpg" alt="Nail art result at AIRO" loading="lazy"><div class="g-overlay"><span><em>Nails</em> / Manicure</span></div></figure>
+      <figure class="gallery-item hide" data-cat="nails"><img src="images/gallery/nails/nails-01.jpg" alt="Nail art result at AIROS" loading="lazy"><div class="g-overlay"><span><em>Nails</em> / Gel Polish</span></div></figure>
+      <figure class="gallery-item hide" data-cat="nails"><img src="images/gallery/nails/nails-02.jpg" alt="Nail art result at AIROS" loading="lazy"><div class="g-overlay"><span><em>Nails</em> / Acrylic</span></div></figure>
+      <figure class="gallery-item hide" data-cat="nails"><img src="images/gallery/nails/nails-03.jpg" alt="Nail art result at AIROS" loading="lazy"><div class="g-overlay"><span><em>Nails</em> / Nail Art</span></div></figure>
+      <figure class="gallery-item hide" data-cat="nails"><img src="images/gallery/nails/nails-04.jpg" alt="Nail art result at AIROS" loading="lazy"><div class="g-overlay"><span><em>Nails</em> / Manicure</span></div></figure>
       <!-- Lashes -->
-      <figure class="gallery-item hide" data-cat="lashes"><img src="images/gallery/lashes/lashes-01.jpg" alt="Lash extension result at AIRO" loading="lazy"><div class="g-overlay"><span><em>Lashes</em> / Volume</span></div></figure>
-      <figure class="gallery-item hide" data-cat="lashes"><img src="images/gallery/lashes/lashes-02.jpg" alt="Lash extension result at AIRO" loading="lazy"><div class="g-overlay"><span><em>Lashes</em> / Classic</span></div></figure>
-      <figure class="gallery-item hide" data-cat="lashes"><img src="images/gallery/lashes/lashes-03.jpg" alt="Brow styling result at AIRO" loading="lazy"><div class="g-overlay"><span><em>Lashes</em> / Ombre Brows</span></div></figure>
-      <figure class="gallery-item hide" data-cat="lashes"><img src="images/gallery/lashes/lashes-04.jpg" alt="Brow styling result at AIRO" loading="lazy"><div class="g-overlay"><span><em>Lashes</em> / Microblading</span></div></figure>
+      <figure class="gallery-item hide" data-cat="lashes"><img src="images/gallery/lashes/lashes-01.jpg" alt="Lash extension result at AIROS" loading="lazy"><div class="g-overlay"><span><em>Lashes</em> / Volume</span></div></figure>
+      <figure class="gallery-item hide" data-cat="lashes"><img src="images/gallery/lashes/lashes-02.jpg" alt="Lash extension result at AIROS" loading="lazy"><div class="g-overlay"><span><em>Lashes</em> / Classic</span></div></figure>
+      <figure class="gallery-item hide" data-cat="lashes"><img src="images/gallery/lashes/lashes-03.jpg" alt="Brow styling result at AIROS" loading="lazy"><div class="g-overlay"><span><em>Lashes</em> / Ombre Brows</span></div></figure>
+      <figure class="gallery-item hide" data-cat="lashes"><img src="images/gallery/lashes/lashes-04.jpg" alt="Brow styling result at AIROS" loading="lazy"><div class="g-overlay"><span><em>Lashes</em> / Microblading</span></div></figure>
       <!-- Massage -->
-      <figure class="gallery-item hide" data-cat="massage"><img src="images/gallery/massage/massage-01.jpg" alt="Massage therapy room at AIRO" loading="lazy"><div class="g-overlay"><span><em>Massage</em> / Aromatherapy</span></div></figure>
-      <figure class="gallery-item hide" data-cat="massage"><img src="images/gallery/massage/massage-02.jpg" alt="Massage therapy room at AIRO" loading="lazy"><div class="g-overlay"><span><em>Massage</em> / Deep Tissue</span></div></figure>
-      <figure class="gallery-item hide" data-cat="massage"><img src="images/gallery/massage/massage-03.jpg" alt="Massage therapy room at AIRO" loading="lazy"><div class="g-overlay"><span><em>Massage</em> / Swedish</span></div></figure>
-      <figure class="gallery-item hide" data-cat="massage"><img src="images/gallery/massage/massage-04.jpg" alt="Massage therapy room at AIRO" loading="lazy"><div class="g-overlay"><span><em>Massage</em> / Reflexology</span></div></figure>
+      <figure class="gallery-item hide" data-cat="massage"><img src="images/gallery/massage/massage-01.jpg" alt="Massage therapy room at AIROS" loading="lazy"><div class="g-overlay"><span><em>Massage</em> / Aromatherapy</span></div></figure>
+      <figure class="gallery-item hide" data-cat="massage"><img src="images/gallery/massage/massage-02.jpg" alt="Massage therapy room at AIROS" loading="lazy"><div class="g-overlay"><span><em>Massage</em> / Deep Tissue</span></div></figure>
+      <figure class="gallery-item hide" data-cat="massage"><img src="images/gallery/massage/massage-03.jpg" alt="Massage therapy room at AIROS" loading="lazy"><div class="g-overlay"><span><em>Massage</em> / Swedish</span></div></figure>
+      <figure class="gallery-item hide" data-cat="massage"><img src="images/gallery/massage/massage-04.jpg" alt="Massage therapy room at AIROS" loading="lazy"><div class="g-overlay"><span><em>Massage</em> / Reflexology</span></div></figure>
       <!-- Facials -->
-      <figure class="gallery-item hide" data-cat="facials"><img src="images/gallery/facials/facial-01.jpg" alt="Facial treatment at AIRO" loading="lazy"><div class="g-overlay"><span><em>Facials</em> / Milbo Glow</span></div></figure>
-      <figure class="gallery-item hide" data-cat="facials"><img src="images/gallery/facials/facial-02.jpg" alt="Facial treatment at AIRO" loading="lazy"><div class="g-overlay"><span><em>Facials</em> / Hydrating</span></div></figure>
-      <figure class="gallery-item hide" data-cat="facials"><img src="images/gallery/facials/facial-03.jpg" alt="Facial treatment at AIRO" loading="lazy"><div class="g-overlay"><span><em>Facials</em> / Acne Facial</span></div></figure>
-      <figure class="gallery-item hide" data-cat="facials"><img src="images/gallery/facials/facial-04.jpg" alt="Facial treatment at AIRO" loading="lazy"><div class="g-overlay"><span><em>Facials</em> / Dermaplaning</span></div></figure>
+      <figure class="gallery-item hide" data-cat="facials"><img src="images/gallery/facials/facial-01.jpg" alt="Facial treatment at AIROS" loading="lazy"><div class="g-overlay"><span><em>Facials</em> / Milbo Glow</span></div></figure>
+      <figure class="gallery-item hide" data-cat="facials"><img src="images/gallery/facials/facial-02.jpg" alt="Facial treatment at AIROS" loading="lazy"><div class="g-overlay"><span><em>Facials</em> / Hydrating</span></div></figure>
+      <figure class="gallery-item hide" data-cat="facials"><img src="images/gallery/facials/facial-03.jpg" alt="Facial treatment at AIROS" loading="lazy"><div class="g-overlay"><span><em>Facials</em> / Acne Facial</span></div></figure>
+      <figure class="gallery-item hide" data-cat="facials"><img src="images/gallery/facials/facial-04.jpg" alt="Facial treatment at AIROS" loading="lazy"><div class="g-overlay"><span><em>Facials</em> / Dermaplaning</span></div></figure>
       <!-- Bridal -->
-      <figure class="gallery-item hide" data-cat="bridal"><img src="images/gallery/bridal/bridal-01.jpg" alt="Bridal styling at AIRO" loading="lazy"><div class="g-overlay"><span><em>Bridal</em> / Hair &amp; Makeup</span></div></figure>
-      <figure class="gallery-item hide" data-cat="bridal"><img src="images/gallery/bridal/bridal-02.jpg" alt="Bridal styling at AIRO" loading="lazy"><div class="g-overlay"><span><em>Bridal</em> / Bridal Party</span></div></figure>
-      <figure class="gallery-item hide" data-cat="bridal"><img src="images/gallery/bridal/bridal-03.jpg" alt="Bridal styling at AIRO" loading="lazy"><div class="g-overlay"><span><em>Bridal</em> / Final Look</span></div></figure>
-      <figure class="gallery-item hide" data-cat="bridal"><img src="images/gallery/bridal/bridal-04.jpg" alt="Bridal styling at AIRO" loading="lazy"><div class="g-overlay"><span><em>Bridal</em> / Details</span></div></figure>
+      <figure class="gallery-item hide" data-cat="bridal"><img src="images/gallery/bridal/bridal-01.jpg" alt="Bridal styling at AIROS" loading="lazy"><div class="g-overlay"><span><em>Bridal</em> / Hair &amp; Makeup</span></div></figure>
+      <figure class="gallery-item hide" data-cat="bridal"><img src="images/gallery/bridal/bridal-02.jpg" alt="Bridal styling at AIROS" loading="lazy"><div class="g-overlay"><span><em>Bridal</em> / Bridal Party</span></div></figure>
+      <figure class="gallery-item hide" data-cat="bridal"><img src="images/gallery/bridal/bridal-03.jpg" alt="Bridal styling at AIROS" loading="lazy"><div class="g-overlay"><span><em>Bridal</em> / Final Look</span></div></figure>
+      <figure class="gallery-item hide" data-cat="bridal"><img src="images/gallery/bridal/bridal-04.jpg" alt="Bridal styling at AIROS" loading="lazy"><div class="g-overlay"><span><em>Bridal</em> / Details</span></div></figure>
     </div>
   </div>
 </section>
@@ -1433,13 +1485,13 @@ section{ position: relative; }
 </div>
 
 <!-- =========================================================
-     WHY CHOOSE AIRO
+     WHY CHOOSE AIROS
      ========================================================= -->
 <section class="why" id="why">
   <div class="container">
     <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
-      <p class="kicker" style="justify-content:center;">Why Choose AIRO</p>
-      <h2>The AIRO standard</h2>
+      <p class="kicker" style="justify-content:center;">Why Choose AIROS</p>
+      <h2>The AIROS standard</h2>
       <p>No shortcuts, no rushed appointments — just consistent, premium care every time you walk through our doors.</p>
     </div>
     <div class="why-grid">
@@ -1485,7 +1537,7 @@ section{ position: relative; }
     <div class="testi-track" id="testiTrack">
       <div class="testi-slide active">
         <div class="testi-stars">★★★★★</div>
-        <p>"The head massage after my haircut left me floating. AIRO isn't just a salon, it's a ritual I look forward to every month."</p>
+        <p>"The head massage after my haircut left me floating. AIROS isn't just a salon, it's a ritual I look forward to every month."</p>
         <div class="testi-author">Amina R.</div>
         <div class="testi-role">Regular Client, Hair &amp; Spa</div>
       </div>
@@ -1633,13 +1685,13 @@ section{ position: relative; }
           </div>
         </div>
         <div class="contact-socials">
-          <a href="#" class="social-link" aria-label="AIRO on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
-          <a href="#" class="social-link" aria-label="AIRO on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-          <a href="#" class="social-link" aria-label="AIRO on TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3v11a3 3 0 1 1-3-3"/><path d="M14 3a5 5 0 0 0 5 5"/></svg></a>
+          <a href="#" class="social-link" aria-label="AIROS on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" class="social-link" aria-label="AIROS on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="social-link" aria-label="AIROS on TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3v11a3 3 0 1 1-3-3"/><path d="M14 3a5 5 0 0 0 5 5"/></svg></a>
         </div>
       </div>
       <div class="contact-map reveal reveal-delay-1">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.7627780843445!2d32.59895777472348!3d0.30232449969471736!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbd0058464e71%3A0x599f607e5fca3976!2sAiro%20Hair%20and%20Beauty%20Parlour!5e0!3m2!1sen!2sug!4v1785354173717!5m2!1sen!2sug" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="AIRO Hair &amp; Beauty Parlour location on Google Maps"></iframe>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.7627780843445!2d32.59895777472348!3d0.30232449969471736!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbd0058464e71%3A0x599f607e5fca3976!2sAiro%20Hair%20and%20Beauty%20Parlour!5e0!3m2!1sen!2sug!4v1785354173717!5m2!1sen!2sug" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="AIROS Hair &amp; Beauty Parlour location on Google Maps"></iframe>
       </div>
     </div>
   </div>
@@ -1653,17 +1705,17 @@ section{ position: relative; }
     <div class="footer-top">
       <div class="footer-about">
         <a href="#home" class="brand">
-          <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#airoMark"></use></svg>
+          <img src="images/logo/logo.png" alt="" class="brand-mark" aria-hidden="true">
           <span class="brand-text">
-            <span class="brand-name" style="color:#fff;">AIRO</span>
-            <span class="brand-sub">Hair &amp; Beauty Unisex Salon</span>
+            <span class="brand-name">AIROS</span>
+            <span class="brand-sub">Hair &amp; Beauty Parlor</span>
           </span>
         </a>
-        <p>A premium unisex salon for hair, beauty, grooming and wellness — crafted around every client who walks through our doors.</p>
+        <p>AIROS is a premium hair and beauty parlor for men and women — crafted around every client who walks through our doors.</p>
         <div class="footer-social">
-          <a href="#" class="social-link" aria-label="AIRO on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
-          <a href="#" class="social-link" aria-label="AIRO on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-          <a href="#" class="social-link" aria-label="AIRO on TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3v11a3 3 0 1 1-3-3"/><path d="M14 3a5 5 0 0 0 5 5"/></svg></a>
+          <a href="#" class="social-link" aria-label="AIROS on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" class="social-link" aria-label="AIROS on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="social-link" aria-label="AIROS on TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3v11a3 3 0 1 1-3-3"/><path d="M14 3a5 5 0 0 0 5 5"/></svg></a>
         </div>
       </div>
       <div class="footer-col">
@@ -1671,7 +1723,7 @@ section{ position: relative; }
         <ul>
           <li><a href="#home">Home</a></li>
           <li><a href="#services">Services</a></li>
-          <li><a href="#experience">Experience AIRO</a></li>
+          <li><a href="#experience">Experience AIROS</a></li>
           <li><a href="#gallery">Gallery</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -1712,7 +1764,7 @@ section{ position: relative; }
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; <span id="year"></span> AIRO Hair &amp; Beauty Unisex Salon. All rights reserved.</span>
+      <span>&copy; <span id="year"></span> AIROS Hair &amp; Beauty Hair & Beauty Parlor. All rights reserved.</span>
       <div class="footer-bottom-right">
         <span>Designed &amp; built with care.</span>
         <a href="#home" class="back-to-top">
@@ -1741,18 +1793,28 @@ window.addEventListener('scroll', () => {
   siteHeader.classList.toggle('scrolled', window.scrollY > 40);
 });
 
+const navClose = document.getElementById('navClose');
+
+function closeNav() {
+  navLinks.classList.remove('open');
+  navToggle.classList.remove('active');
+  navToggle.setAttribute('aria-expanded', 'false');
+}
+
 navToggle.addEventListener('click', () => {
   const isOpen = navLinks.classList.toggle('open');
   navToggle.classList.toggle('active', isOpen);
   navToggle.setAttribute('aria-expanded', isOpen);
 });
 
+navClose.addEventListener('click', closeNav);
+
 navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    navToggle.classList.remove('active');
-    navToggle.setAttribute('aria-expanded', 'false');
-  });
+  link.addEventListener('click', closeNav);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && navLinks.classList.contains('open')) closeNav();
 });
 
 /* =========================================================
@@ -1947,7 +2009,7 @@ bookingForm.addEventListener('submit', (e) => {
   const notes = document.getElementById('notes').value.trim();
 
   const message = [
-    'Hello AIRO, I would like to book an appointment.',
+    'Hello AIROS, I would like to book an appointment.',
     'Name: ' + name,
     'Phone: ' + phone,
     'Service: ' + service,
